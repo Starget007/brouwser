@@ -1,0 +1,706 @@
+@charset "utf-8";
+
+/* Базовые сбросы */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden; /* Чтобы не было скролла у всей страницы */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.browser-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- Адресная строка --- */
+.browser-address-bar {
+  height: 44px;
+  flex: 0 0 44px;
+  position: relative; /* Обязательно для позиционирования автодополнения */
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  box-shadow: -10px 0px 50px -13px rgba(184, 29, 163, 0.3),
+              16px 0px 50px -16px rgba(230, 18, 18, 0.3);
+  margin-top: 20px;
+  margin-left: 10px;
+}
+
+.browser-address-bar input {
+  flex: 1;
+  margin: 0;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: #111;
+  outline: none;
+}
+
+.browser-address-bar button {
+  margin-left: 8px;
+  padding: 4px 8px;
+  background: #e5e7eb;
+  color: #374151;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.browser-address-bar button:hover {
+  background: #d1d5db;
+}
+
+/* --- Вкладки --- */
+.tabs-container {
+  height: 36px;
+  flex: 0 0 36px;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 10;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 4px 8px;
+  padding-bottom: 10px;
+	margin-top: 3px;
+	margin-bottom: 10px;
+}
+
+.tab-list {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  cursor: pointer;
+  color: #333;
+  position: relative;
+}
+
+.tab.active {
+  background: white;
+  border-bottom: none;
+  z-index: 2;
+  box-shadow: -1px 0 0 #ccc, 1px 0 0 #ccc;
+}
+
+.tab-title {
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.tab-close {
+  font-size: 16px;
+  line-height: 1;
+  margin-left: 6px;
+  opacity: 0.6;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tab-close:hover {
+  opacity: 1;
+  color: #d93025;
+}
+
+#go-btn {
+	padding: 8px;
+	background-color:#E32B2E;
+}
+
+#go-btn:hover {
+	background-color: #CDCDCD;
+}
+
+.btn {
+	color: white;
+}
+
+.btn:hover {
+	color: black;
+}
+
+#add-tab-btn {
+  padding: 6px 10px;
+  background: transparent;
+/*  border: 1px dashed #ccc;*/
+  border-radius: 4px;
+  color: #777;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: white;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  border-bottom: none;
+}
+
+#add-tab-btn:hover {
+  color: #333;
+  border-color: #999;
+}
+
+.download-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: #333;
+  font-size: 18px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  background-color:white;
+}
+
+.download-btn:hover {
+  background: #f0f0f0;
+  color: #000;
+}
+
+/* Чтобы кнопка не «прыгала» при наведении */
+.tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* расстояние между кнопками */
+}
+
+.alice-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+.alice-btn:hover {
+  border-color: #aaa;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #f9f9f9;
+}
+
+.alice-btn .icon {
+  font-size: 14px;
+}
+
+.alice-btn .text {
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .alice-btn .text {
+    display: none;
+  }
+  .alice-btn {
+    padding: 6px 8px;
+  }
+}
+
+.all {
+	width: 18px;
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  margin-right: 6px; /* отступ до списка вкладок */
+  border-bottom: none;
+}
+
+.nav-btn:hover {
+  background: #e0e0e0;
+  border-color: #aaa;
+}
+
+.nav-btn:active {
+  background: #d0d0d0;
+}
+
+/* Опционально: отключаем кнопку, если нельзя сделать шаг назад/вперёд */
+.nav-btn.disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+
+.music-btn {
+  background-color: white;
+  margin-left: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+}
+.music-btn:hover {
+  background: #f5f5f5;
+}
+
+.ya {
+	width: 40px;
+}
+
+/* --- Закладки --- */
+#bookmarks-toggle-btn {
+  background: none;
+/*  border: 1px solid #ccc;*/
+  color: #333;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 8px;
+  background-color: white;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  border-bottom: none;
+}
+#bookmarks-toggle-btn:hover {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.bookmarks-panel {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 280px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #ddd;
+}
+
+.bookmarks-panel.open {
+  right: 0;
+}
+
+.panel-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafafa;
+}
+
+.panel-header span {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #999;
+  line-height: 1;
+  padding: 0;
+}
+.close-btn:hover {
+  color: #333;
+}
+
+.bookmarks-list {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 100px);
+}
+
+.bookmark-item {
+  display: block;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid #eee;
+}
+.bookmark-item:hover {
+  background: #fff;
+  border-color: #bbb;
+}
+
+.bookmarks-actions {
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.add-btn:hover {
+  background: #0056b3;
+}
+
+/* --- Автодополнение --- */
+#autocomplete-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  z-index: 3000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  margin: 0;
+}
+
+#autocomplete-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin-right: 10px;
+  margin: 0;
+  gap: 2px;
+}
+
+#autocomplete-list button {
+  background-color: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #f5f5f5;
+}
+
+#autocomplete-list button:hover {
+  background-color: #e0e0e0;
+  color: #000;
+}
+
+.autocomplete-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.autocomplete-item:hover {
+  background: #f0f0f0;
+}
+
+/* --- iframe --- */
+#content-frame {
+  width: 100%;
+  height: calc(100% - 36px - 44px);
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+  transition: height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.browser-wrapper.tabs-hidden .tabs-container {
+  transform: translateY(-100%);
+}
+
+.browser-wrapper.tabs-hidden #content-frame {
+  height: calc(100% - 44px);
+}
+
+/* --- Контекстное меню --- */
+.custom-context-menu {
+  display: none;
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ccc;
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 9999;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.custom-context-menu .menu-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.custom-context-menu .menu-item:hover {
+  background: #f0f0f0;
+}
+
+/* --- Панель переводчика --- */
+.translator-panel {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  width: 300px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: none; /* Скрыта по умолчанию */
+  z-index: 5000;
+  font-size: 13px;
+}
+
+.translator-panel.active {
+  display: block;
+}
+
+.translator-panel h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+#trans-original {
+  font-weight: bold;
+  margin-bottom: 8px;
+  word-break: break-word;
+  color: #222;
+}
+
+#trans-result {
+  color: #007bff; /* Синий цвет для перевода */
+}
+
+.translator-panel button {
+  margin-top: 12px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.translator-panel button:hover {
+  background: #ddd;
+  font-size: 14px;
+  border: 1px solid #eee;
+}
+.bookmark-item:hover {
+  background: #fff;
+  border-color: #bbb;
+}
+
+.bookmarks-actions {
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+/* --- Автодополнение --- */
+#autocomplete-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  z-index: 3000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  margin: 0;
+}
+
+#autocomplete-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-right: 10px;
+  gap: 2px;
+}
+
+#autocomplete-list button {
+  background-color: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #f5f5f5;
+}
+
+#autocomplete-list button:hover {
+  background-color: #e0e0e0;
+  color: #000;
+}
+
+/* Важно: родитель адресной строки уже имеет position:relative в .browser-address-bar */
+
+/* --- iframe --- */
+#content-frame {
+  width: 100%;
+  height: calc(100% - 36px - 44px);
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+  transition: height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.browser-wrapper.tabs-hidden .tabs-container {
+  transform: translateY(-100%);
+}
+
+.browser-wrapper.tabs-hidden #content-frame {
+  height: calc(100% - 44px);
+}
+
+/* --- Контекстное меню --- */
+.custom-context-menu {
+  display: none;
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ccc;
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 9999;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.custom-context-menu .menu-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.custom-context-menu .menu-item:hover {
+  background: #f0f0f0;
+}
+
+/* --- Панель переводчика --- */
+.translator-panel {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  width: 300px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: none; /* Скрыта по умолчанию */
+  z-index: 5000;
+  font-size: 13px;
+}
+
+.translator-panel.active {
+  display: block;
+}
+
+.translator-panel h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+#trans-original {
+  font-weight: bold;
+  margin-bottom: 8px;
+  word-break: break-word;
+  color: #222;
+}
+
+#trans-result {
+  color: #007bff; /* Синий цвет для перевода */
+}
+
+.translator-panel button {
+  margin-top: 12px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.translator-panel button:hover {
+  background: #ddd;
+}
+

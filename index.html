@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Веб-браузер</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <div class="browser-wrapper" id="browser-wrapper">
+
+    <!-- Панель закладок (НЕ внутри tabs-container!) -->
+    <div id="bookmarks-panel" class="bookmarks-panel">
+      <div class="panel-header">
+        <span>Избранное</span>
+        <button id="close-bookmarks-btn" class="close-btn">&times;</button>
+      </div>
+      <div id="bookmarks-list" class="bookmarks-list"></div>
+      <div class="bookmarks-actions">
+        <button id="add-current-bookmark-btn" class="add-btn">Добавить текущую страницу в закладки</button>
+      </div>
+    </div>
+
+    <!-- Вкладки -->
+    <div class="tabs-container">
+	  <button id="nav-back-btn" class="nav-btn" aria-label="Назад">&lt;</button>
+  	  <button id="nav-forward-btn" class="nav-btn" aria-label="Вперёд">&gt;</button>
+      <div class="tab-list" id="tab-list"></div>
+      <button id="add-tab-btn">+</button>
+      <button id="bookmarks-toggle-btn" title="Избранное">⭐</button>	
+	  <button id="download-btn" title="Скачать файл" class="download-btn">⬇️</button>
+	   <a href="https://alice.yandex.ru/" target="_blank" class="alice-btn" >
+    		<span class="icon"><img src="img/aliss.svg" class="all" alt=""></span>
+    		<span class="text">Спросить Алису AI</span>
+  		</a>
+	  <a href="https://music.yandex.ru" target="_blank" class="music-btn" ><img src="img/muzica.png" class="ya" alt=""></a>
+    </div>
+
+    <!-- Адресная строка -->
+    <div class="browser-address-bar">
+      <input type="text" id="url-input" placeholder="Введите адрес (google, яндекс...)">
+      <button id="go-btn"><h3 class="btn">Найти</h3></button>
+
+      <!-- Автодополнение -->
+      <div id="autocomplete-dropdown">
+        <div id="autocomplete-list"></div>
+      </div>
+    </div>
+
+    <!-- Контекстное меню -->
+    <div id="custom-context-menu" class="custom-context-menu">
+      <div class="menu-item" id="menu-translate">🔤 Перевести выделенное</div>
+      <div class="menu-item">Копировать</div>
+      <div class="menu-item" id="menu-translate-yandex">🌐 Перевести в Яндекс Переводчике</div>
+    </div>
+
+    <!-- Панель переводчика -->
+    <div id="translator-panel" class="translator-panel">
+      <h4>Перевод выделенного текста</h4>
+      <div style="font-size:12px; color:#666; margin-bottom:4px;">Оригинал:</div>
+      <div id="trans-original"></div>
+      <div style="font-size:12px; color:#666; margin:10px 0 4px 0;">Перевод (словарь):</div>
+      <div id="trans-result"></div>
+      <button id="close-translator-btn">Закрыть</button>
+    </div>
+
+    <!-- Область просмотра -->
+    <iframe
+  	id="content-frame"
+  	src="https://starget007.github.io/rabochiy/"
+  	sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"
+  	referrerpolicy="no-referrer"
+  	loading="lazy"> </iframe>
+  </div>
+
+  <script src="js/js.js"></script>
+</body>
+</html>
